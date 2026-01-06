@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "4000:4000"
+    depends_on:
+      - auth-service
+      - patient-service
+      - doctor-service
+      - appointment-service
+    networks:
+      - microservices-network
+
+  auth-service:
+    build: ./auth-service
+    ports:
+      - "4001:4001"
+    networks:
+      - microservices-network
+
+  patient-service:
+    build: ./patient-service
+    ports:
+      - "4002:4002"
+    networks:
+      - microservices-network
+
+  doctor-service:
+    build: ./doctor-service
+    ports:
+      - "4003:4003"
+    networks:
+      - microservices-network
+
+  appointment-service:
+    build: ./appointment-service
+    ports:
+      - "4004:4004"
+    depends_on:
+      - notification-service
+    networks:
+      - microservices-network
+
+  notification-service:
+    build: ./notification-service
+    ports:
+      - "4005:4005"
+    networks:
+      - microservices-network
+
+networks:
+  microservices-network:
+    driver: bridge
